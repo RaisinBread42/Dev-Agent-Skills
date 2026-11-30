@@ -12,6 +12,7 @@ skills/
   implement-feature/     requirement → plan → tests → services → UI → gate → PR
   security-compliance-check/   OWASP Top 10 + the project's data-handling rules
   release-notes/         browser walkthrough on UAT → business-only report
+  build-speed/           time budgets for gate, CI and deploy; tell the user when over; fixes by payoff
   pr-triage/ pr-tour/ adversarial-tester/   from RaisinBread42/skills (MIT, see each LICENSE)
 scripts/
   gate.sh                lint + type check + tests, one command (reads .claude/gate.conf)
@@ -37,7 +38,7 @@ Needs Git Bash (Windows) or any bash, and `gh` + Node ≥ 18 for the PR skills.
    curl -sSL https://raw.githubusercontent.com/RaisinBread42/Dev-Agent-Skills/main/scripts/sync.sh | bash
    ```
    To install from a local copy instead (e.g. while editing the kit): `bash path/to/Dev-Agent-Skills/scripts/sync.sh path/to/Dev-Agent-Skills`.
-   This copies skills to `.claude/skills/`, hooks to `.claude/hooks/`, `gate.sh` and `sync.sh` to `scripts/`, and reference copies of the templates to `.claude/kit/`.
+   This copies skills to `.claude/skills/`, hooks to `.claude/hooks/`, `gate.sh`, `tree-fingerprint.sh` and `sync.sh` to `scripts/`, and reference copies of the templates to `.claude/kit/`.
 2. **Set up.** Ask Claude: *"run the project-setup skill"*. It detects the stack and test commands, asks you only about hosting, auth, database and compliance for UAT and PROD, and writes `CLAUDE.md`, `docs/architecture.md`, `docs/environments.md` and `.claude/gate.conf`.
 3. **Review** those files and edit anything wrong. This is the highest-value step.
 4. **Switch on.** Tell Claude you approve; it adds the hooks to `.claude/settings.json`, the CI workflow and the PR template to `.github/`.
@@ -62,6 +63,7 @@ Phase 4 only after 1–3 work. The `ready` label is the safety gate: client emai
 | No `.env` reads or edits | `hooks/guard.sh` |
 | Migrations always flagged | PR template section + CI warning (`MIGRATIONS_PATH` in `gate.conf`) |
 | No magic strings | `CLAUDE.md` rule, `implement-feature` step, PR template checkbox, CI warning (`scripts/magic-strings.sh`) |
+| Fast feedback (gate 3 min, CI 4 min, push to UAT 7 min) | `CLAUDE.md` rule, `build-speed` skill, PR template Timings line; gate skips an unchanged tree (`scripts/tree-fingerprint.sh`) and runs one at a time |
 | No PROD credentials | Process: keep PROD secrets out of the repo and the agent's environment |
 
 ## Keeping projects up to date

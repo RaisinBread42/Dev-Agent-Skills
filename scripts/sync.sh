@@ -40,7 +40,7 @@ main() {
   done
 
   cp "$tpl"/hooks/*.sh .claude/hooks/
-  cp "$tpl"/scripts/gate.sh "$tpl"/scripts/sync.sh "$tpl"/scripts/magic-strings.sh "$tpl"/scripts/e2e-summary.mjs scripts/
+  cp "$tpl"/scripts/gate.sh "$tpl"/scripts/tree-fingerprint.sh "$tpl"/scripts/sync.sh "$tpl"/scripts/magic-strings.sh "$tpl"/scripts/e2e-summary.mjs scripts/
 
   rm -rf .claude/kit
   mkdir -p .claude/kit
