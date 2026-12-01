@@ -25,7 +25,8 @@ Stack: {{STACK}}. More detail: [docs/architecture.md](docs/architecture.md), [do
 1. New feature or change: use the `implement-feature` skill (plan, tests, services, UI last).
 2. Touching personal data, auth or permissions: run the `security-compliance-check` skill.
 3. Not done until `bash scripts/gate.sh` passes (lint, type check, tests). A hook enforces this.
-4. Open the PR with the PR template filled in.
+4. Open the PR with the PR template filled in, with the gate and CI times.
+5. Speed budget: local gate 3 min, CI 4 min, push to UAT 7 min (`build-speed` skill). Over budget: tell the user with the numbers and fix it before the next feature. Never buy speed by skipping or weakening a check.
 
 ## Tests
 

@@ -15,8 +15,8 @@ description: "Build a feature or change end to end: requirement, short plan the 
 6. **UI last.** Wire the UI to the tested services. Keep logic out of components.
 6b. **Magic strings.** `bash scripts/magic-strings.sh`. Replace each finding with a named constant, or list it in the PR with one line on why it's fine (e.g. a one-off log message).
 7. **Security.** If the change touches personal data, auth or permissions, run the `security-compliance-check` skill and fix what it finds.
-8. **Gate.** `bash scripts/gate.sh` until it passes. Fix causes, never weaken a check or a test.
-9. **PR.** Fill in `.github/pull_request_template.md`: requirement, plan, criterion → test table, risk tier, migrations, security result.
+8. **Gate.** `bash scripts/gate.sh` until it passes. Fix causes, never weaken a check or a test. Note how long it took. While you work, run only the checks and e2e files your change touches; the full e2e suite runs in CI.
+9. **PR.** As soon as the gate passes, open the PR (a draft if a review is still to run, so CI and the review run at the same time). Fill in `.github/pull_request_template.md`: requirement, plan, criterion → test table, risk tier, migrations, security result, and the gate and CI times. Over the budget in `CLAUDE.md`: tell the user and follow the `build-speed` skill.
 
 ## Done means
 
@@ -24,3 +24,4 @@ description: "Build a feature or change end to end: requirement, short plan the 
 - The gate passes.
 - `scripts/magic-strings.sh` is clean, or every remaining finding is justified in the PR.
 - Migrations, if any, are called out in the PR.
+- The gate and CI times are in the PR, and any step over budget was raised with the user.
